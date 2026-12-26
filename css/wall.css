@@ -18,7 +18,7 @@ main > section h2 { font-size: 20px }
 .wall span { display: block; margin-top: 2px; color: var(--soft); font-size: 14.5px; line-height: 1.45 }
 svg text[font-family=Anton] { font-family: Anton, Impact, sans-serif }
 /* ---------- one small object per project ---------- */
-.icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 20px; width: min(800px, 100%); max-width: none; margin-inline: auto; position: relative; text-align: center }
+.icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; width: min(560px, 100%); max-width: none; margin-inline: auto; position: relative; text-align: center }
 .icons canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
 .icons button { aspect-ratio: 1.3; display: grid; place-items: center; cursor: pointer; touch-action: pan-y }
 .icons svg { width: auto; height: 100% }
@@ -194,3 +194,50 @@ main > section h2.hand { font: 400 32px/1.1 "Gochi Hand", cursive; letter-spacin
 .jobs .at { color: var(--soft); font-size: 15.5px }
 .jobs p:not(.at) { margin-top: 8px; max-width: 62ch }
 @media (max-width: 700px) { .jobs li { grid-template-columns: minmax(0, 1fr); padding: 22px 0 } }
+/* Collection galleries */
+dialog.collection-dialog .rail { --h: 340px; --side: 0px; width: 100%; max-width: none; margin: 12px 0 0; }
+dialog.collection-dialog .rail ul { gap: 18px; padding: 12px 4px 20px; }
+dialog.collection-dialog .rail button { border: 1px solid #e9e6df; padding: 8px; background: #fff; border-radius: 2px; box-shadow: 0 3px 12px #26221c18; }
+dialog.collection-dialog .rail img, dialog.collection-dialog .rail video { box-shadow: none; }
+/* Visitor theme */
+:root:root:root[data-theme="dark"], :root:root:root[data-theme="dark"] body { color-scheme: dark !important; }
+#theme-toggle { position: fixed; top: 18px; right: 22px; z-index: 20; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); padding: 8px 14px; font: 600 13px/1.2 Manrope, sans-serif; cursor: pointer; box-shadow: 0 3px 12px #0001; }
+#theme-toggle:hover { transform: translateY(-2px); }
+html[data-theme="dark"] .collection-dialog { background: #222426; color: #f4f1eb; border-color: #444; }
+html[data-theme="dark"] .collection-dialog .collection-close { background: #3a3b3d; color: #f4f1eb; }
+html[data-theme="dark"] .step button { background: #303234; color: #f4f1eb; }
+html[data-theme="dark"] #peek { color-scheme: light; color: #15171c; }
+/* Poser: use Nathan's supplied app icon */ .icons button[data-show="poser"] { position: relative; z-index: 1; } .icons button[data-show="poser"]::before { content: ""; position: absolute; inset: 0; background: var(--bg); } .icons button[data-show="poser"]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 48%; max-width: 140px; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 23%; background: url("../img/IMG_3978.jpg") center / cover no-repeat; box-shadow: 0 9px 18px #15171c22; transition: transform .2s ease; } .icons button[data-show="poser"]:hover::after { transform: translate(-50%, -53%); } #peek .icon[src$="IMG_3978.jpg"] { border-radius: 23%; object-fit: cover; }
+.icons button[data-show="poser"]::after { transform: translate(-50%, -50%) perspective(600px) rotateY(-10deg) rotateX(5deg); box-shadow: inset 0 0 0 1px #ffffff55, 1px 1px 0 #77797e, 2px 2px 0 #55575c, 3px 3px 0 #393b40, 4px 4px 0 #222429, 8px 12px 20px #0005; } .icons button[data-show="poser"]:hover::after { transform: translate(-50%, -53%) perspective(600px) rotateY(-6deg) rotateX(3deg); } #peek .icon[src$="IMG_3978.jpg"] { transform: perspective(600px) rotateY(-10deg) rotateX(5deg); box-shadow: 1px 1px 0 #77797e, 2px 2px 0 #55575c, 3px 3px 0 #393b40, 4px 4px 0 #222429, 8px 12px 20px #0005; }
+/* Experience: a quiet timeline */
+.jobs li > div { position: relative; padding-left: 26px; border-left: 1px solid var(--line); }
+.jobs li > div::before { content: ""; position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--soft); }
+.jobs li > span { font-size: 13px; letter-spacing: .035em; }
+.jobs h3 { font-size: 20px; }
+.jobs .at { font-size: 14px; }
+@media (max-width: 700px) { .jobs li > div { margin-left: 3px; padding-left: 20px; } .jobs li > span { padding-bottom: 6px; } }
+/* Project dialogs are light surfaces even when the wall is dark. */
+html[data-theme="dark"] dialog.show { color-scheme: light !important; color: #15171c; }
+/* CrimeViz: a small masked character in place of the alarm clock. */
+.icons button[data-show="crimeviz"] { position: relative; z-index: 1; }
+.icons button[data-show="crimeviz"]::before { content: ""; position: absolute; inset: 0; background: var(--bg); }
+.icons button[data-show="crimeviz"]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 62%; max-width: 160px; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-4deg); background: url("../img/crimeviz-icon.svg") center / contain no-repeat; filter: drop-shadow(0 8px 7px #15171c33); transition: transform .2s ease; }
+.icons button[data-show="crimeviz"]:hover::after { transform: translate(-50%, -53%) rotate(-2deg); }
+/* Guitar preview: a warm, paper-like fretboard study. */
+.s-guitar-tabs { background: linear-gradient(145deg, #efe4d5, #d9bda1) !important; }
+.s-guitar-tabs .tile { background: #fcf8f0; border: 1px solid #c7ac95; border-radius: 12px; box-shadow: 0 3px 0 #76513a1a, 0 12px 22px -20px #634a3a; }
+.s-guitar-tabs .tile.wide { position: relative; background: linear-gradient(160deg, #fffdf8, #f4eadc); }
+.s-guitar-tabs .tile.wide::before { content: "FRETBOARD STUDY"; position: absolute; top: 12px; left: 18px; color: #9e806a; font-size: 9px; font-weight: 600; letter-spacing: .14em; }
+.s-guitar-tabs .wide svg > path:nth-of-type(-n+7) { stroke: #c8b5a2; stroke-width: 2; }
+.s-guitar-tabs .wide svg > path:nth-of-type(n+8) { stroke: #8b6e5a; }
+.s-guitar-tabs .wide svg circle { fill: #644737; }
+.s-guitar-tabs .wide svg text { fill: #fff9ef; }
+.s-guitar-tabs .tile span { color: #8b6e5a; }
+/* Nathan's mechanical pencil, cut out from his reference photo. */
+.collection-entry .art-pencil { width: 14px; border-radius: 0; background: url("../img/mechanical-pencil.png") center / contain no-repeat; box-shadow: none; filter: drop-shadow(1px 2px 2px #40372c66); }
+/* Nathan's Micron pen, cut out from his reference photo. */
+.collection-entry .art-object::after { content: ""; position: absolute; width: 14px; height: 130px; left: 44%; top: 56px; background: url("../img/micron-pen.png") center / contain no-repeat; transform: rotate(22deg); filter: drop-shadow(1px 2px 2px #40372c66); pointer-events: none; }
+@media (max-width: 600px) { .collection-entry .art-object::after { height: 96px; top: 40px; width: 11px; } }
+/* A soft bound edge, keeping the grid sheet as the focal point. */
+.collection-entry .art-sheet { position: relative; }
+.collection-entry .art-sheet::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: linear-gradient(90deg, #8f806622, transparent); border-right: 1px solid #8f806610; }

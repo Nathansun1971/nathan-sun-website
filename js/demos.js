@@ -11,8 +11,7 @@
     const hb = [[55, .75], [55, .25], [57, 1], [55, 1], [60, 1], [59, 2], [55, .75], [55, .25], [57, 1], [55, 1], [62, 1], [60, 2],
       [55, .75], [55, .25], [67, 1], [64, 1], [60, 1], [59, 1], [57, 1], [65, .75], [65, .25], [64, 1], [60, 1], [62, 1], [60, 2]];
     const TUNES = [
-      ['Happy Birthday, high up', hb.map(([m, b]) => [m + 7, b])],
-      ['Happy Birthday, low down', hb],
+      ['Circles · generated voicings', [46, 53, 58, 61, 65, 68, 49, 56, 61, 65, 68, 73, 68, 65, 61, 56, 49].map(m => [m, .5])],
       ['Ode to Joy', [[71, 1], [71, 1], [72, 1], [74, 1], [74, 1], [72, 1], [71, 1], [69, 1], [67, 1], [67, 1], [69, 1], [71, 1], [71, 1.5], [69, .5], [69, 2]]],
       ['A minor climb', [57, 64, 69, 72, 76, 72, 69, 64, 57, 64, 69, 72, 76, 72, 69, 64].map(m => [m, .5])],
     ];
@@ -24,8 +23,9 @@
     const y = s => 28 + (5 - s) * 34;
     const x = f => (f === 0 ? X0 - 20 : X0 + (f - .5) * cell);
     $('neck').setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const board = `<rect x="${X0}" y="8" width="${W - X0 - 12}" height="210" rx="6" fill="#f3e9dc"/>` +
-      Array.from({ length: FRETS + 1 }, (_, f) => `<path d="M${X0 + f * cell} 8v210" stroke="${f ? '#cdbfae' : '#6e655b'}" stroke-width="${f ? 2.5 : 8}"/>`).join('') +
+    const board = `<defs><linearGradient id="fretwood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#342117"/><stop offset=".24" stop-color="#65412f"/><stop offset=".52" stop-color="#4e3022"/><stop offset=".78" stop-color="#65402d"/><stop offset="1" stop-color="#342117"/></linearGradient></defs><rect x="${X0}" y="8" width="${W - X0 - 12}" height="210" rx="6" fill="url(#fretwood)"/>` +
+    Array.from({ length: 22 }, (_, i) => `<path d="M${X0} ${12 + i * 9.2} C${X0 + 260} ${10 + i * 9.2 + (i % 3) * 2} ${X0 + 610} ${15 + i * 9.2 - (i % 2) * 4} ${W - 12} ${12 + i * 9.2}" fill="none" stroke="${i % 3 ? '#c9956b' : '#1b120e'}" stroke-opacity="${i % 3 ? .12 : .2}" stroke-width="${i % 5 === 0 ? 2 : .8}"/>`).join('') +  
+    Array.from({ length: FRETS + 1 }, (_, f) => `<path d="M${X0 + f * cell} 8v210" stroke="${f ? '#cdbfae' : '#6e655b'}" stroke-width="${f ? 2.5 : 8}"/>`).join('') +
       [3, 5, 7, 9, 12, 15].map(f => (f === 12 ? [79, 147] : [113]).map(cy => `<circle cx="${x(f)}" cy="${cy}" r="7" fill="#cdbfae" opacity=".7"/>`).join('') +
         `<text x="${x(f)}" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="var(--soft)">${f}</text>`).join('') +
       Array.from({ length: 6 }, (_, s) => `<path d="M${X0 - 40} ${y(s)}H${W - 12}" stroke="#a9a39a" stroke-width="${4.4 - s * .55}"/>`).join('');

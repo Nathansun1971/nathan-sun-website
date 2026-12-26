@@ -1,11 +1,11 @@
 // The preview window that pops open from an icon, with a button to go deeper
 {
-  const peek = document.getElementById('peek'), scenes = [...peek.querySelectorAll('.scene')], $ = q => peek.querySelector(q);
+  const peek = document.getElementById('peek'), scenes = [...peek.querySelectorAll('.scene')].filter(s => [...document.querySelectorAll('.icons [data-show]')].some(b => b.dataset.show === s.dataset.id)), $ = q => peek.querySelector(q);
   let i = 0;
   const show = n => {
     i = (n + scenes.length) % scenes.length;
     const s = scenes[i], id = s.dataset.id, icon = $('.icon');
-    scenes.forEach(o => { o.hidden = o !== s; });
+    peek.querySelectorAll('.scene').forEach(o => { o.hidden = o !== s; });
     $('.name').textContent = $('.title').textContent = s.dataset.title;
     $('.when').textContent = s.dataset.when;
     $('.role').textContent = s.dataset.role;
@@ -13,7 +13,7 @@
     $('.tags').replaceChildren(...s.dataset.tags.split('|').map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
     $('.count').textContent = `${i + 1} / ${scenes.length}`;
     $('.deeper span').textContent = id === 'art' ? 'See the art' : 'Open project';
-    const pic = window.charmPicture?.(id);
+    const pic = id === 'poser' ? 'img/IMG_3978.jpg' : id === 'crimeviz' ? 'img/crimeviz-icon.svg' : window.charmPicture?.(id);
     icon.hidden = !pic; if (pic) icon.src = pic;
     peek.setAttribute('aria-label', s.dataset.title + ' preview');
   };

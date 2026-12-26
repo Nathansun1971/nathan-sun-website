@@ -35,9 +35,9 @@
   big.addEventListener('close', () => { bigClip.pause(); bigClip.removeAttribute('src'); bigClip.load(); });
 
   // ---- the gallery wall: arrows, or drag it with a mouse ----
-  const rail = document.querySelector('.rail'), back = document.getElementById('back'), next = document.getElementById('next');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ends = () => { back.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; };
+  document.querySelectorAll('.rail').forEach(rail => { const [back, next] = rail.closest('section').querySelectorAll('.step button');
+    const ends = () => { back.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; };
   const go = way => rail.scrollBy({ left: way * rail.clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
   back.onclick = () => go(-1); next.onclick = () => go(1);
   rail.addEventListener('scroll', ends, { passive: true });
@@ -52,12 +52,13 @@
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { from = null; rail.classList.remove('held'); });
   rail.addEventListener('dragstart', e => e.preventDefault());
   rail.addEventListener('click', e => { if (moved && e.detail) { e.stopPropagation(); moved = false; } }, true); // that was a drag
+});
 
   // clips only play while they are on screen
   if (!calm) {
     const watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
-    rail.querySelectorAll('video').forEach(v => watch.observe(v));
-  }
+    document.querySelectorAll('.rail video').forEach(v => watch.observe(v));
+    }
 
   // ---- the pick watches the pointer and hops when tapped ----
   const pick = document.getElementById('pick'), eyes = document.getElementById('look').children;
