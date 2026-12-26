@@ -1,0 +1,26 @@
+// Plucked string sound (Karplus-Strong): a burst of noise loops through a short delay,
+// and averaging neighbouring samples each loop makes it fade like a real string.
+(function () {
+  let ctx = null;
+  const cache = {};
+  window.pluck = function (midi) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume();
+      if (!cache[midi]) {
+        const rate = ctx.sampleRate, period = Math.round(rate / (440 * 2 ** ((midi - 69) / 12)));
+        const buf = ctx.createBuffer(1, Math.round(rate * 1.6), rate), d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) {
+          d[i] = i < period ? Math.random() * 2 - 1 : 0.4985 * (d[i - period] + (i > period ? d[i - period - 1] : 0));
+        }
+        for (let i = 0, n = rate * 0.2; i < n; i++) d[d.length - 1 - i] *= i / n; // no click at the end
+        cache[midi] = buf;
+      }
+      const src = ctx.createBufferSource(), vol = ctx.createGain();
+      src.buffer = cache[midi];
+      vol.gain.value = 0.35;
+      src.connect(vol).connect(ctx.destination);
+      src.start();
+    } catch (e) { /* no audio available: the page still works */ }
+  };
+})();

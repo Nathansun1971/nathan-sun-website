@@ -1,0 +1,146 @@
+/* Shared pieces from the one-page site: colors, buttons, project demos */
+:root {
+  --bg: light-dark(#ffffff, #0e0f12);
+  --ink: light-dark(#15171c, #f3f4f6);
+  --soft: light-dark(#646b77, #a3a9b5);
+  --line: light-dark(#15171c17, #ffffff21);
+  --blue: light-dark(#4a7fd6, #6f9fe8);
+  --card: light-dark(#ffffffb8, #ffffff0a);
+  --chip: light-dark(#15171c0b, #ffffff17);
+  --string: light-dark(#c3c9d3, #8d94a1);
+  --wound: light-dark(#dcc3a1, #a58a68);
+  --s1: light-dark(#3f7fe0, #3d8bf5);
+  --s2: light-dark(#d9480f, #e0662f);
+}
+/* white unless someone flips the switch in the menu */
+/* !important so a page that embeds this one can’t force its own dark theme */
+:root:root:root, :root:root:root body { color-scheme: light !important }
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 96px }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Manrope, system-ui, sans-serif; overflow-x: clip }
+[hidden] { display: none !important }
+h1, h2, h3, p, figure, ol, ul { margin: 0; padding: 0; list-style: none }
+h1 { font-size: clamp(34px, 4.6vw, 44px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; text-wrap: balance }
+h3 { font-size: 17px }
+a { color: inherit; text-decoration: none }
+button, select, input { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+.i { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+
+.card, .btn, .demo { background: var(--card); border: 1px solid var(--line) }
+/* ---------- pieces ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 9px 26px; border-radius: 99px; font-weight: 500; font-size: 15px; cursor: pointer; transition: translate .2s, box-shadow .2s }
+.btn:hover { translate: 0 -2px }
+.btn:disabled { opacity: .5; cursor: default; translate: none }
+.btn.blue { background: var(--ink); color: var(--bg); border-color: transparent }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chips li { background: var(--chip); border-radius: 99px; padding: 4px 13px; font-size: 13.5px; font-weight: 500 }
+.badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 600; border: 1px solid }
+.badge .i { width: 14px; height: 14px }
+.badge { border: 0; font-weight: 500 }
+.gray { background: light-dark(#e6eff9, #1d2a3a) }
+.green { background: light-dark(#e6f4ea, #1a2e21) }
+.amber { background: light-dark(#fdf1de, #33291a) }
+.card { border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px }
+a.card { transition: translate .3s, box-shadow .3s }
+a.card:hover { translate: 0 -3px; box-shadow: 0 18px 36px -26px #15171c59 }
+.card p, .card div > span { color: var(--soft) }
+
+.scroll { overflow-x: auto }
+.links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center }
+
+.strings { display: grid; overflow-x: clip; touch-action: pan-y }
+.strings button { border: 0; background: none; padding: 0; height: 30px; cursor: pointer }
+.strings svg { width: 100%; height: 100%; display: block; overflow: visible }
+.proj header { display: grid; gap: 12px }
+.proj header > div { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center }
+.proj header p { color: var(--soft); font-size: 17px; max-width: 68ch }
+.proj .meta { margin-top: 4px }
+.proj .meta .btn { min-height: 44px; padding: 7px 18px; font-size: 14px }
+.proj h3 { font-size: 19px; margin-top: 14px }
+.proj h3 + .lead { margin-top: -10px }
+.more { border: 1px solid var(--line); border-radius: 18px; background: var(--card) }
+.more summary { padding: 15px 22px; font-weight: 500; cursor: pointer }
+.inside { padding: 2px 22px 26px; display: grid; gap: 30px }
+.inside section, .inside section > div:not([class]) { display: grid; gap: 14px }
+.inside p { color: var(--soft); max-width: 66ch }
+/* ---------- demos ---------- */
+.lead { color: var(--soft); max-width: 66ch }
+.small { font-size: 14px; color: var(--soft); max-width: 80ch }
+.demo { border-radius: 24px; padding: clamp(14px, 2.4vw, 24px); display: grid; gap: 18px }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center }
+.bar label { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px }
+.bar select { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 0 12px; font-size: 16px; max-width: 60vw }
+.bar input[type=range] { accent-color: var(--blue); height: 44px; width: min(220px, 40vw) }
+.seg { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--chip) }
+.seg button { border: 0; background: none; min-height: 44px; padding: 7px 16px; border-radius: 11px; font-weight: 500; font-size: 15px; cursor: pointer }
+.seg button[aria-pressed=true] { background: light-dark(#fff, #02081799); box-shadow: 0 2px 8px #0002 }
+#neck { display: block; width: 100%; min-width: 720px }
+.out { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center }
+.num b { display: block; font-size: 48px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.num span { font-size: 14px; color: var(--soft) }
+pre { margin: 0; font: 500 14px/1.45 ui-monospace, Menlo, Consolas, monospace }
+pre mark { background: var(--s1); color: #fff; border-radius: 4px }
+@media (max-width: 600px) { .out { grid-template-columns: minmax(0, 1fr); gap: 12px } }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 26px; color: var(--soft) }
+.flow b { display: block; color: var(--ink) }
+.bars { display: grid; gap: 14px }
+.bars div { display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr); gap: 4px 18px; align-items: center }
+.bars i { display: flex; align-items: center; gap: 10px; font-style: normal; font-weight: 600 }
+.bars i::before { content: ''; width: calc((100% - 70px) * var(--v)); height: 20px; border-radius: 0 6px 6px 0; background: light-dark(#d3e3f7, #31548a) }
+.bars .best i::before { background: var(--s1) }
+@media (max-width: 600px) { .bars div { grid-template-columns: minmax(0, 1fr) } }
+
+.pair { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-items: end }
+.pair figure { flex: 1 1 280px; max-width: 480px }
+.pair .phone { flex: 0 1 200px }
+.pair svg { width: 100%; display: block; border-radius: 20px }
+.phone svg { border: 5px solid #2a2e38; border-radius: 32px; background: #2a2e38 }
+figcaption { text-align: center; font-weight: 500; margin-top: 10px; min-height: 3.1em; font-size: 15px }
+
+.race { display: grid; gap: 8px }
+.race h3 { margin-top: 10px }
+.lane { position: relative; height: 44px; border-radius: 12px; background: var(--chip) }
+.lane i { position: absolute; inset-block: 0; border-radius: 12px; font-style: normal; font-weight: 600; font-size: clamp(12.5px, 2.4vw, 15px); line-height: 1.1; display: flex; align-items: center; padding: 0 clamp(8px, 1.6vw, 16px); background: light-dark(#dfeaf8, #274672) }
+.lane .bad { background: light-dark(#f8d9d0, #6b2c1c) }
+.lane .good { background: light-dark(#d5eddc, #1f5533) }
+.lane .wait { background: none; border: 2px dashed currentColor }
+
+.chart { display: grid; gap: 8px }
+.chart svg { width: 100%; height: 270px; display: block; touch-action: pan-y }
+.chart p { font-weight: 500 }
+.key { display: flex; gap: 8px; align-items: center; font-size: 15px }
+.key i { width: 18px; height: 4px; border-radius: 4px; margin-left: 8px }
+.k1 { background: var(--s1) } .k2 { background: var(--s2) }
+svg text { font-family: inherit }
+
+.rows { display: grid; gap: 18px }
+.rows .card { gap: 6px }
+.rows h3, .row h3 { font-size: 18px }
+.when { font-size: 14px }
+footer { padding: 40px 18px 90px; font-size: 14px; color: var(--soft); text-align: center }
+
+
+/* ---------- art ---------- */
+.gallery, .gallery > div { display: grid; gap: 22px }
+.gallery > div { display: flex }
+.gallery figure { flex: var(--r) 1 0 }
+.gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 14px }
+.gallery figcaption { text-align: left; min-height: 0; line-height: 1.35 }
+.gallery figcaption b { font-weight: 500; display: block }
+.gallery figcaption span { color: var(--soft); font-size: 14px; font-weight: 400 }
+@media (max-width: 640px) {
+  .gallery { display: block; columns: 2; column-gap: 14px }
+  .gallery > div { display: contents }
+  .gallery figure { break-inside: avoid; padding-bottom: 20px }
+}
+dialog { border: 0; padding: 0; background: none; max-width: none; max-height: none; margin: auto }
+dialog::backdrop { background: light-dark(#fffffff2, #0e0f12f2) }
+dialog button { display: block; border: 0; padding: 0; background: none; cursor: zoom-out }
+dialog img { display: block; max-width: 94vw; max-height: 92svh; border-radius: 10px }
+
