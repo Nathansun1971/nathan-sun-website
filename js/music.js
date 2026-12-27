@@ -1,24 +1,18 @@
-// The music window: official album covers from Spotify, loaded the first time it opens.
-// If a cover can't load, Spotify's own player takes its place, and if that can't either, the plain sleeve stays.
+// The record: a click slides three albums out from behind it, another click tucks them back.
+// Covers load from Spotify on the first click. Until one arrives, a plain sleeve with the title stands in.
 {
-  const sleeves = [...document.querySelectorAll('.sleeve')];
-  const player = s => {
-    const f = document.createElement('iframe');
-    f.title = s.querySelector('em').textContent + ' on Spotify';
-    f.src = 'https://open.spotify.com/embed/album/' + s.dataset.album;
-    f.allow = 'encrypted-media';
-    s.append(f);
-  };
-  document.addEventListener('securitypolicyviolation', e => {
-    if (/^(frame|child|default)-src/.test(e.effectiveDirective)) sleeves.forEach(s => s.querySelector('iframe')?.remove());
-  });
-  document.querySelectorAll('[data-collection="music-collection"]').forEach(b => b.addEventListener('click', () => {
-    sleeves.forEach(s => {
-      const img = s.querySelector('img');
-      if (img.src) return;
+  const holder = document.querySelector('.record'), record = document.getElementById('record');
+  const show = open => {
+    holder.classList.toggle('open', open);
+    record.setAttribute('aria-expanded', open);
+    if (open) holder.querySelectorAll('img:not([src])').forEach(img => {
       img.onload = () => { img.hidden = false; };
-      img.onerror = () => player(s);
       img.src = img.dataset.src;
     });
-  }));
+  };
+  const toggle = () => show(!holder.classList.contains('open'));
+  record.addEventListener('click', toggle);
+  holder.querySelector('.music').addEventListener('click', toggle);
+  document.addEventListener('click', e => { if (!holder.contains(e.target)) show(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
 }

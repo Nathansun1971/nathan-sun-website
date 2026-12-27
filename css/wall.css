@@ -269,7 +269,7 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
 .go .puff i { animation: puff .8s ease-out } .puff i:nth-child(2) { --dx: -34px; --dy: -30px } .puff i:nth-child(3) { --dx: 34px; --dy: -34px } .puff i:nth-child(4) { --dx: 12px; --dy: -58px }
 .plec.go button { animation: twang .4s }
 .plane svg { display: block; width: 104px }
-.record svg { display: block; width: 128px } .disc { transform-box: fill-box; transform-origin: center } .record:is(.go, :hover) .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
+.record svg { display: block; width: 128px } .disc { transform-box: fill-box; transform-origin: center } .record:is(.open, :hover) .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
 .print { padding: 9px; border: 0; background: #fff; box-shadow: 0 0 0 1px #15171c14, 0 1px 2px #15171c26, 0 18px 26px -16px #15171c80; cursor: grab }
 .print img { display: block; border-radius: 0; pointer-events: none; user-select: none; -webkit-user-select: none }
 .table .print { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); touch-action: pan-y; transition: opacity .3s }
@@ -294,7 +294,7 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
   .bye { align-items: start }
 }
 @media (prefers-reduced-motion: no-preference) { .table .print.new { animation: land .55s cubic-bezier(.2, .8, .2, 1) backwards } }
-@media (prefers-reduced-motion: reduce) { .camera.click *, .go .puff i, .plec.go button, .record:is(.go, :hover) .disc { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .camera.click *, .go .puff i, .plec.go button, .record:is(.open, :hover) .disc { animation: none !important } }
 @keyframes spin { to { transform: rotate(1080deg) } }
 @keyframes land { from { transform: translate(var(--fx), var(--fy)) scale(.3) rotate(14deg); opacity: .2 } }
 @keyframes kick { 40% { transform: translateY(5px) scale(.985) } }
@@ -321,21 +321,26 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
 #credit .note { display: block; margin: 2px 0 4px; color: var(--ink); font-size: 16px }
 .print .where { width: 0; min-width: 100% } /* a long name never stretches the print */
 @media (max-width: 900px) { .print .where { font-size: 16px !important; padding-top: 5px } }
-/* ---------- music: three sleeves, each with its record peeking out ---------- */
-#music-collection { width: min(94vw, 980px); text-align: center } #music-collection .head { text-align: left }
-.albums { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; max-width: none; margin: 30px 0 34px; padding: 0 24px 0 0 }
-.sleeve { position: relative; aspect-ratio: 1; margin-bottom: 16px }
-.sleeve a { position: relative; display: grid; place-items: center; height: 100%; padding: 18px; box-sizing: border-box; overflow: hidden; border-radius: 3px; background: var(--c); color: var(--on); text-decoration: none; box-shadow: 0 0 0 1px #15171c1a, 0 18px 26px -16px #15171c90 }
-.sleeve em { font: 600 clamp(18px, 2.4vw, 28px)/1.15 Manrope, sans-serif; letter-spacing: -.02em }
-.sleeve img { border-radius: 0; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover } .sleeve img[hidden] { display: none }
-.sleeve iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px }
-.lp { position: absolute; inset: 3%; border-radius: 50%; translate: 9%; background: radial-gradient(circle, #fff 2%, var(--c) 2.5% 17%, #1d1e22 17.500% 100%); box-shadow: inset 0 0 0 9px #1d1e22, inset 0 0 0 10px #ffffff1f, inset 0 0 0 22px #1d1e22, inset 0 0 0 23px #ffffff1f; transition: translate .4s cubic-bezier(.2, .8, .2, 1) }
-.sleeve:hover .lp { translate: 17% }
-@media (max-width: 700px) {
-  .albums { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0 }
-  .albums li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 34px; align-items: center } .albums .sleeve { margin: 0 } .albums .where { text-align: left } .sleeve em { font-size: 15px } .sleeve a { padding: 8px }
+/* ---------- music: three albums slide out from behind the record ---------- */
+.record.open { z-index: 9002 } .record > button, .record > .tag { z-index: 1; position: relative }
+.albums { --size: 132px; list-style: none; position: absolute; left: 50%; top: 64px; margin: 0; padding: 0 }
+.albums li { position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); visibility: hidden; transform: scale(.55); transition: transform .5s cubic-bezier(.2, .9, .3, 1.15), visibility 0s .5s }
+.albums li:nth-child(1) { --to: translate(8px, -152px) rotate(-6deg) }
+.albums li:nth-child(2) { --to: translate(138px, -196px) rotate(3deg) }
+.albums li:nth-child(3) { --to: translate(272px, -178px) rotate(8deg) }
+.record.open .albums li { visibility: visible; transform: var(--to); transition-delay: 0s } .record.open .albums li:nth-child(2) { transition-delay: .09s, 0s } .record.open .albums li:nth-child(3) { transition-delay: .18s, 0s }
+.albums a { position: relative; display: grid; place-items: center; height: 100%; padding: 10px; box-sizing: border-box; overflow: hidden; border-radius: 3px; background: var(--c); color: var(--on); text-align: center; text-decoration: none; box-shadow: 0 0 0 1px #15171c1a, 0 16px 22px -12px #15171c90; transition: translate .2s } .albums a:hover { translate: 0 -5px }
+.albums em { font: 600 16px/1.15 Manrope, sans-serif; letter-spacing: -.02em }
+.albums img { border-radius: 0; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover } .albums img[hidden] { display: none }
+.record .tag :is(button, a) { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer }
+.record .tag a { color: var(--soft); font-weight: 400; text-decoration: underline; text-underline-offset: 4px } .record .tag a:hover { color: var(--ink) }
+@media (max-width: 900px) {
+  .albums { --size: 94px; top: 42px } .albums em { font-size: 13px } .record .tag span { display: none }
+  .albums li:nth-child(1) { --to: translate(10px, -104px) rotate(-5deg) }
+  .albums li:nth-child(2) { --to: translate(108px, -122px) rotate(3deg) }
+  .albums li:nth-child(3) { --to: translate(204px, -108px) rotate(7deg) }
 }
-@media (prefers-reduced-motion: reduce) { .lp { transition: none } }
+@media (prefers-reduced-motion: reduce) { .albums li, .albums a { transition: none !important } }
 /* the plane's flight through the photos */
 .plane.away svg { visibility: hidden }
 .flyer { position: absolute; z-index: 9003; left: 0; top: 0; pointer-events: none; will-change: transform } .flyer svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 10px 8px #15171c40) }
