@@ -66,7 +66,6 @@
   document.getElementById('shoot').onclick = () => { again(camera, 'click'); drop(true); };
   document.getElementById('chalk').onclick = e => again(e.currentTarget.parentNode, 'go');
   document.getElementById('plane').onclick = e => { again(e.currentTarget.parentNode, 'go'); setTimeout(() => drop(true), 500); };
-  document.getElementById('record').onclick = e => again(e.currentTarget.parentNode, 'go');
   // each tap of the pick plays the next note of the riff, then it loops back to the start
   // [string, fret], with string 1 the high E. Add the next bars at the end.
   const riff = [[1, 7], [1, 5], [2, 7], [1, 5], [1, 7], [1, 5], [2, 7], [2, 5]];
