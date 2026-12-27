@@ -248,11 +248,11 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
 .top-row, .low-row { display: contents }
 .record { order: 1 } .sketch { order: 2 } .camera { order: 3 } .chalk { order: 4 } .plane { order: 5 } .plec { order: 6 }
 .thing { z-index: 9000; position: relative; display: grid; justify-items: center; gap: 12px }
-.thing > button:first-child { transform-origin: bottom; position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: transform .25s cubic-bezier(.2, .8, .2, 1) }
-.thing > button:first-child:hover { transform: translateY(-4px) rotate(-1.500deg) }
+.thing > :first-child { transform-origin: bottom; position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: transform .25s cubic-bezier(.2, .8, .2, 1) }
+.thing > :first-child:hover { transform: translateY(-4px) rotate(-1.500deg) }
 .tag { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); font: 500 15px/1 Manrope, sans-serif }
 .tag u { color: var(--soft); font-weight: 400; text-underline-offset: 4px }
-button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var(--ink) }
+.tag:is(a, button) { cursor: pointer; text-decoration: none } .tag:is(a, button):hover u { color: var(--ink) }
 .camera > button img { display: block; width: 290px; height: 178px; margin-bottom: -20px; object-fit: cover }
 .camera.click > button img { animation: kick .22s }
 .burst { position: absolute; right: 2%; top: 4%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(#fff 12%, #ffe9a8 34%, #ffd25a55 52%, transparent 70%); opacity: 0; pointer-events: none }
@@ -269,7 +269,7 @@ button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var
 .go .puff i { animation: puff .8s ease-out } .puff i:nth-child(2) { --dx: -34px; --dy: -30px } .puff i:nth-child(3) { --dx: 34px; --dy: -34px } .puff i:nth-child(4) { --dx: 12px; --dy: -58px }
 .plec.go button { animation: twang .4s }
 .plane svg { display: block; width: 104px } .plane.go button { animation: fly 1.100s ease-in-out }
-.record svg { display: block; width: 128px } .disc { transform-box: fill-box; transform-origin: center } .record.go .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
+.record svg { display: block; width: 128px } .disc { transform-box: fill-box; transform-origin: center } .record:is(.go, :hover) .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
 .print { padding: 9px; border: 0; background: #fff; box-shadow: 0 0 0 1px #15171c14, 0 1px 2px #15171c26, 0 18px 26px -16px #15171c80; cursor: grab }
 .print img { display: block; border-radius: 0; pointer-events: none; user-select: none; -webkit-user-select: none }
 .table .print { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); touch-action: pan-y; transition: opacity .3s }
@@ -294,7 +294,7 @@ button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var
   .bye { align-items: start }
 }
 @media (prefers-reduced-motion: no-preference) { .table .print.new { animation: land .55s cubic-bezier(.2, .8, .2, 1) backwards } }
-@media (prefers-reduced-motion: reduce) { .camera.click *, .go .puff i, .plec.go button, .plane.go button, .record.go .disc { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .camera.click *, .go .puff i, .plec.go button, .plane.go button, .record:is(.go, :hover) .disc { animation: none !important } }
 @keyframes fly { 45% { transform: translate(260px, -46px) rotate(8deg) } 55% { transform: translate(280px, -20px) rotate(170deg) } 95% { transform: translate(0, 10px) rotate(184deg) } 100% { transform: none } }
 @keyframes spin { to { transform: rotate(1080deg) } }
 @keyframes land { from { transform: translate(var(--fx), var(--fy)) scale(.3) rotate(14deg); opacity: .2 } }
