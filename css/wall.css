@@ -313,3 +313,10 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
 .icons button[data-show="crimeviz"]:hover::after { transform: translate(-50%, 0) scale(1.05) }
 #peek .icon { max-height: 230px; object-fit: contain }
 @media (max-width: 370px) { .tag { padding: 0 4px; font-size: 14px } .tag u { display: none } .camera > button img { width: 160px; height: 100px } }
+/* handwritten labels under photos */
+.shot { display: grid; justify-items: center; gap: 10px }
+.where { text-align: center; color: var(--soft); font-size: 14px; line-height: 1.35 }
+.where b, .at-place, .print .where { display: block; color: var(--ink); font: 400 20px/1.2 "Gochi Hand", cursive !important }
+.print .where { padding-top: 7px; color: #15171c }
+#credit .at-place { font-size: 26px !important }
+#credit .note { display: block; margin: 2px 0 4px; color: var(--ink); font-size: 16px }

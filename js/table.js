@@ -26,6 +26,7 @@
     Object.assign(p.dataset, src.dataset, { spot });
     p.setAttribute('aria-label', 'Enlarge: ' + img.alt);
     p.append(img);
+    if (src.dataset.place) { const w = document.createElement('span'); w.className = 'where'; w.textContent = src.dataset.place; p.append(w); }
     place(p, spot);
     table.prepend(p);
     prints.push(p);

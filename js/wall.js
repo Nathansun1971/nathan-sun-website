@@ -22,12 +22,16 @@
 
   // ---- enlarge a picture or a clip ----
   const enlarge = b => {
-    const media = b.querySelector('img, video'), clip = media.tagName === 'VIDEO', { no, title, info, full } = b.dataset;
+    const media = b.querySelector('img, video'), clip = media.tagName === 'VIDEO', { no, title, info, full, place, note } = b.dataset;
     bigImg.hidden = clip; bigClip.hidden = !clip;
     if (clip) { bigClip.poster = media.poster; bigClip.src = media.src; bigClip.play().catch(() => {}); }
     else { bigImg.src = full || media.src; bigImg.alt = media.alt; }
     credit.replaceChildren();
-    if (no) { const n = document.createElement('b'); n.textContent = title ? `${no}. ${title}` : `No. ${no}`; credit.append(n, info ? ', ' + info : ''); } else if (title) credit.textContent = title;
+    if (place) {
+      const p = document.createElement('b'); p.className = 'at-place'; p.textContent = place; credit.append(p);
+      if (note) { const s = document.createElement('span'); s.className = 'note'; s.textContent = note; credit.append(' ', s); }
+      credit.append(' ', info || '');
+    } else if (no) { const n = document.createElement('b'); n.textContent = title ? `${no}. ${title}` : `No. ${no}`; credit.append(n, info ? ', ' + info : ''); } else if (title) credit.textContent = title;
     big.showModal();
   };
   window.enlargePicture = enlarge;
