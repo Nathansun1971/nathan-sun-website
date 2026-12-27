@@ -252,7 +252,7 @@ button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var
 .camera.click .burst { animation: burst .4s }
 .sketch { --x: calc(100% - 232px); --y: 290px }
 .sheet { display: block; width: 168px; box-shadow: 1px 1px 0 #e9e4d9, 3px 2px 0 #ddd6c8, 5px 3px 0 #d2cabb, 7px 4px 0 #c6bdac, 0 22px 26px -14px #15171c66; rotate: 4deg }
-.sheet img { display: block; width: 100%; height: 228px; object-fit: cover; border-radius: 0 }
+.sheet img { display: block; width: 100%; height: auto; border-radius: 0 }
 .pen, .pencil { position: absolute; height: 176px; width: auto; border-radius: 0; filter: drop-shadow(1px 3px 2px #40372c55) }
 .pen { right: -14px; top: 44px; rotate: 16deg } .pencil { right: -36px; top: 56px; rotate: 24deg; height: 160px }
 .chalk { --x: 64%; --y: 420px } .chalk svg { display: block; width: 104px } .plec { --x: 41%; --y: 462px } .plec svg { display: block; width: 74px; rotate: 12deg }
@@ -277,7 +277,7 @@ button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var
 @media (max-width: 900px) {
   .table { height: 910px; max-width: 420px; margin-inline: auto; --print: 138px }
   .camera { --y: 176px } .camera > button img { width: 250px; height: 170px }
-  .sketch { --x: 4px; --y: 560px } .sheet { width: 140px } .sheet img { height: 188px } .pen { height: 140px } .pencil { height: 126px }
+  .sketch { --x: 4px; --y: 560px } .sheet { width: 140px } .pen { height: 140px } .pencil { height: 126px }
   .plane { --x: calc(100% - 114px); --y: 562px } .plane svg { width: 88px } .record { --x: calc(100% - 104px); --y: 680px } .record svg { width: 76px }
   .chalk { --x: calc(100% - 116px); --y: 802px } .chalk svg { width: 62px } .plec { --x: 30px; --y: 822px } .plec svg { width: 48px }
   .bye { align-items: start }
