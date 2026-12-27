@@ -60,12 +60,4 @@
     const watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
     document.querySelectorAll('.rail video').forEach(v => watch.observe(v));
     }
-
-  // ---- the pick watches the pointer and hops when tapped ----
-  const pick = document.getElementById('pick'), eyes = document.getElementById('look').children;
-  addEventListener('pointermove', e => {
-    const r = pick.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height * .35, e.clientX - r.left - r.width / 2);
-    for (const eye of eyes) eye.setAttribute('transform', `translate(${Math.cos(a) * 2.5} ${Math.sin(a) * 2.5})`);
-  });
-  pick.onclick = () => { pick.classList.remove('hop'); void pick.offsetWidth; pick.classList.add('hop'); };
 }
