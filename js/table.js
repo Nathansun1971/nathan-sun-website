@@ -5,8 +5,8 @@
   const small = matchMedia('(max-width: 900px)');
   // where prints land: [left %, top px, tilt] on a wide screen, then on a phone
   const spots = [
-    [[1, 6, -6], [0, 4, -6]], [[9, 316, 5], [2, 384, 4]], [[66, 0, 4], [54, 0, 5]],
-    [[18, 40, 3], [30, 12, -2]], [[79, 30, -5], [58, 392, -5]], [[22, 268, -4], [30, 398, 2]],
+    [[3, 22, -5], [2, 10, -6]], [[27, 60, 3], [30, 170, 3]], [[72, 14, 4], [47, 18, 5]],
+    [[52, 34, -3], [4, 196, 4]], [[14, 78, 4], [50, 200, -5]], [[64, 90, -4], [30, 40, -2]],
   ];
   const order = [4, 1, 8, 10, 2, 6, 18, 16, 5, 13, 11, 17, 12]; // gallery numbers, most telling first
   const deck = order.map(n => photos.find(b => b.dataset.no === String(n))).filter(Boolean);
@@ -27,7 +27,7 @@
     p.setAttribute('aria-label', 'Enlarge: ' + img.alt);
     p.append(img);
     place(p, spot);
-    camera.before(p);
+    table.prepend(p);
     prints.push(p);
     if (fresh) {
       const a = p.getBoundingClientRect(), b = camera.getBoundingClientRect();
@@ -66,26 +66,16 @@
   document.getElementById('chalk').onclick = e => again(e.currentTarget.parentNode, 'go');
   document.getElementById('plane').onclick = e => { again(e.currentTarget.parentNode, 'go'); setTimeout(() => drop(true), 500); };
   document.getElementById('record').onclick = e => again(e.currentTarget.parentNode, 'go');
-  // the pick plays the opening riff, up to 0:18, in YouTube's own player
-  const tune = document.getElementById('tune-player'), frame = tune.querySelector('.frame');
-  const stop = () => { frame.replaceChildren(); tune.hidden = true; };
+  // each tap of the pick plays the next note of the riff, then it loops back to the start
+  // [string, fret], with string 1 the high E. Add the next bars at the end.
+  const riff = [[1, 7], [1, 5], [2, 7], [1, 5], [1, 7], [1, 5], [2, 7], [2, 5]];
+  const open = [64, 59, 55, 50, 45, 40];
+  let step = 0;
   document.getElementById('plec').onclick = e => {
     again(e.currentTarget.parentNode, 'go');
-    const f = document.createElement('iframe');
-    f.title = 'Champagne Coast guitar riff';
-    f.allow = 'autoplay; encrypted-media';
-    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer
-    f.src = 'https://www.youtube-nocookie.com/embed/VRkBtrhSoUk?autoplay=1&start=0&end=18&playsinline=1&rel=0';
-    tune.hidden = false;
-    frame.replaceChildren(f);
+    const [string, fret] = riff[step++ % riff.length];
+    window.pluck(open[string - 1] + fret, true);
   };
-  tune.querySelector('button').onclick = () => { stop(); document.getElementById('plec').focus(); };
-  document.addEventListener('securitypolicyviolation', e => {
-    if (!/^(frame|child|default)-src/.test(e.effectiveDirective) || tune.hidden) return;
-    const p = document.createElement('p');
-    p.textContent = 'The video can’t load in this preview. It plays here once the site is online.';
-    frame.replaceChildren(p);
-  });
 
   small.addEventListener('change', () => prints.forEach(p => place(p, +p.dataset.spot)));
   for (let i = 0; i < 3; i++) drop(false);

@@ -19,25 +19,82 @@ const rod = (g, a, b, r, m) => {
 const path = (g, pts, r, m) => pts.slice(1).forEach((p, i) => rod(g, V(...pts[i]), V(...p), r, m));
 
 const make = {
+  // Nathan's own guitar, a Yamaha FG735S in Vintage Cherry Sunburst. One unit is 250 mm.
   'guitar-tabs'(g) {
-    const s = new T.Shape();
-    s.moveTo(0, -1.05);
-    s.bezierCurveTo(.5, -1.05, .72, -.8, .72, -.5); s.bezierCurveTo(.72, -.2, .4, -.16, .4, .06);
-    s.bezierCurveTo(.4, .24, .54, .26, .54, .46); s.bezierCurveTo(.54, .68, .3, .74, 0, .74);
-    s.bezierCurveTo(-.3, .74, -.54, .68, -.54, .46); s.bezierCurveTo(-.54, .26, -.4, .24, -.4, .06);
-    s.bezierCurveTo(-.4, -.16, -.72, -.2, -.72, -.5); s.bezierCurveTo(-.72, -.8, -.5, -1.05, 0, -1.05);
-    const k = new T.Group(), dark = mat('#5a321d'), steel = mat('#f4efe6', { metalness: .3 });
-    add(k, slab(s, .26, .06), mat('#f0a347'));
-    add(k, new T.CylinderGeometry(.21, .21, .02, 48), mat('#fff1d6'), 0, .1, .19, Math.PI / 2);
-    add(k, new T.CylinderGeometry(.165, .165, .03, 48), mat('#2a1710', { clearcoat: 0 }), 0, .1, .192, Math.PI / 2);
-    add(k, new RoundedBoxGeometry(.2, 1.35, .1, 4, .03), dark, 0, .98, .2);
-    add(k, new RoundedBoxGeometry(.32, .42, .1, 4, .05), dark, 0, 1.78, .17);
-    add(k, new RoundedBoxGeometry(.46, .1, .07, 4, .03), dark, 0, -.55, .21);
-    for (let i = 0; i < 6; i++) add(k, new T.BoxGeometry(.2, .014, .01), steel, 0, .62 + i * .17, .255);
-    for (const x of [-.06, -.02, .02, .06]) add(k, new T.CylinderGeometry(.006, .006, 2.2, 6), steel, x, .54, .265);
-    for (const y of [1.68, 1.88]) for (const x of [-.21, .21]) add(k, new T.SphereGeometry(.05, 16, 12), steel, x, y, .17);
-    k.position.y = -.3; k.scale.setScalar(.68);
-    const tilt = new T.Group(); tilt.add(k); tilt.rotation.z = -.42; g.add(tilt);
+    const half = [[0, -1.0, .46, -1.0, .83, -.86, .83, -.42], [.83, -.1, .55, .02, .55, .3], [.55, .5, .6, .52, .6, .7], [.6, .93, .4, 1.02, 0, 1.02]];
+    const s = new T.Shape(); s.moveTo(0, -1);
+    s.bezierCurveTo(...half[0].slice(2)); for (const c of half.slice(1)) s.bezierCurveTo(...c);
+    s.bezierCurveTo(-.4, 1.02, -.6, .93, -.6, .7); s.bezierCurveTo(-.6, .52, -.55, .5, -.55, .3);
+    s.bezierCurveTo(-.55, .02, -.83, -.1, -.83, -.42); s.bezierCurveTo(-.83, -.86, -.46, -1, 0, -1);
+    const edge = s.getPoints(28);
+
+    // the spruce top, painted flat: sunburst, grain, rosette and pickguard
+    const W = 1024, H = 1200, px = 560, art = document.createElement('canvas'); art.width = W; art.height = H;
+    const c = art.getContext('2d'); c.translate(W / 2, H / 2 + .01 * px); c.scale(px, -px);
+    const burst = [[0, '#3a0709'], [.16, '#7d1214'], [.36, '#b52a1c'], [.58, '#d9692a'], [.8, '#eda146'], [1, '#f4b95c']].map(([t, h]) => [t, new T.Color(h)]);
+    const shade = t => { const i = Math.max(1, burst.findIndex(b => b[0] >= t)), [p, q] = [burst[i - 1], burst[i]]; return '#' + p[1].clone().lerp(q[1], (t - p[0]) / (q[0] - p[0])).getHexString(); };
+    c.fillStyle = shade(0); c.fillRect(-1, -1.2, 2, 2.4);
+    for (let i = 0; i <= 70; i++) {
+      const t = i / 70, k = 1 - t * .78;
+      c.beginPath(); edge.forEach((p, j) => c[j ? 'lineTo' : 'moveTo'](p.x * k, (p.y + .22) * k - .22)); c.fillStyle = shade(t); c.fill();
+    }
+    c.lineWidth = .003;
+    for (let x = -.84; x < .84; x += .021) { c.strokeStyle = `rgba(70,20,5,${.05 + .06 * Math.abs(Math.sin(x * 91))})`; c.beginPath(); c.moveTo(x, -1.1); c.lineTo(x, 1.1); c.stroke(); }
+    const ring = (r, w, h) => { c.lineWidth = w; c.strokeStyle = h; c.beginPath(); c.arc(0, .42, r, 0, 7); c.stroke(); };
+    c.beginPath(); c.moveTo(.13, .27); c.bezierCurveTo(.3, .38, .27, .62, .2, .72); c.bezierCurveTo(.36, .7, .42, .58, .4, .42);
+    c.bezierCurveTo(.4, .24, .53, .1, .5, -.06); c.bezierCurveTo(.44, -.16, .26, -.1, .13, .27); c.fillStyle = '#2a0f0a'; c.fill();
+    c.save(); c.clip();
+    for (let i = 0; i < 90; i++) { c.fillStyle = i % 3 ? '#5b2413a0' : '#8a3f1b80'; c.beginPath(); c.ellipse(.1 + (i * .618 % 1) * .42, -.16 + (i * .377 % 1) * .9, .03, .012, i, 0, 7); c.fill(); }
+    c.restore();
+    ring(.275, .012, '#f3e3c0'); ring(.252, .034, '#1a1010');
+    for (let i = 0; i < 60; i++) { c.lineWidth = .024; c.strokeStyle = ['#7fd6c4', '#b7a5e0', '#e8f3ea', '#6fb3d6', '#d8b7cf'][i * 7 % 5]; c.beginPath(); c.arc(0, .42, .252, i * .10472, i * .10472 + .1); c.stroke(); }
+    ring(.229, .01, '#f3e3c0'); c.fillStyle = '#120807'; c.beginPath(); c.arc(0, .42, .2, 0, 7); c.fill();
+    const map = new T.CanvasTexture(art); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
+    map.repeat.set(px / W, px / H); map.offset.set(.5, .5 - .01 * px / H);
+
+    const k = new T.Group(), D = .4, gloss = { roughness: .22, clearcoat: 1, clearcoatRoughness: .08 };
+    const rosewood = mat('#4a2016', gloss), cream = mat('#f6e7c6'), board = mat('#3a2119', { roughness: .6, clearcoat: .1 }), gold = mat('#e2b13c', { metalness: .85, roughness: .24 }), steel = mat('#f0e6d2', { metalness: .5 });
+    add(k, new T.ExtrudeGeometry(s, { depth: D, bevelEnabled: false, curveSegments: 28 }), rosewood, 0, 0, -D / 2);
+    add(k, new T.ShapeGeometry(s, 28), mat('#ffffff', { map, ...gloss, clearcoat: .6, envMapIntensity: .7 }), 0, 0, D / 2 + .004);
+    const rim = new T.CatmullRomCurve3(edge.slice(0, -1).map(p => V(p.x, p.y)), true);
+    for (const z of [-D / 2, D / 2]) add(k, new T.TubeGeometry(rim, 160, .02, 8, true), cream, 0, 0, z);
+
+    // neck, bound fingerboard, frets and position dots
+    const nut = 2.46, end = .66, z = D / 2 + .05, wide = y => .092 + (nut - y) / (nut - end) * .028;
+    const strip = (o, d) => { const q = new T.Shape(); q.moveTo(-wide(end) - o, end); q.lineTo(wide(end) + o, end); q.lineTo(wide(nut) + o, nut); q.lineTo(-wide(nut) - o, nut); return new T.ExtrudeGeometry(q, { depth: d, bevelEnabled: false }); };
+    add(k, strip(.012, .06), cream, 0, 0, z - .055); add(k, strip(0, .066), board, 0, 0, z - .055);
+    const neck = add(k, new T.CapsuleGeometry(.09, 1.3, 8, 24), mat('#5d2a18', gloss), 0, 1.66, z - .06); neck.scale.z = .8;
+    const fret = n => nut - 2.6 * (1 - 2 ** (-n / 12));
+    for (let n = 1; n <= 20; n++) add(k, new T.BoxGeometry(wide(fret(n)) * 2, .011, .012), steel, 0, fret(n), z + .014);
+    for (const n of [3, 5, 7, 9, 12, 15, 17]) for (const x of n === 12 ? [-.045, .045] : [0]) add(k, new T.CylinderGeometry(.017, .017, .008, 16), cream, x, (fret(n) + fret(n - 1)) / 2, z + .012, Math.PI / 2);
+    add(k, new T.BoxGeometry(.19, .026, .04), cream, 0, nut, z + .01);
+
+    // headstock: bound, gold tuners, name across the top
+    const h = new T.Shape(); h.moveTo(-.1, 0); h.lineTo(.1, 0); h.lineTo(.155, .13); h.lineTo(.18, .7);
+    h.quadraticCurveTo(.09, .69, 0, .76); h.quadraticCurveTo(-.09, .69, -.18, .7); h.lineTo(-.155, .13);
+    const head = new T.Group(); head.position.set(0, nut + .01, z - .05); head.rotation.x = -.16; k.add(head);
+    add(head, slab(h, .055, .012), cream); add(head, new T.ShapeGeometry(h), mat('#1c0f0d', gloss), 0, 0, .042);
+    const sign = document.createElement('canvas'); sign.width = 256; sign.height = 64;
+    const w = sign.getContext('2d'); w.fillStyle = '#f0cf7a'; w.font = '700 46px Manrope, Arial, sans-serif'; w.textAlign = 'center'; w.letterSpacing = '4px'; w.fillText('YAMAHA', 130, 48);
+    const logo = new T.CanvasTexture(sign); logo.colorSpace = T.SRGBColorSpace;
+    add(head, new T.PlaneGeometry(.25, .0625), new T.MeshBasicMaterial({ map: logo, transparent: true }), 0, .6, .046);
+    for (const x of [-1, 1]) for (const [i, y] of [.17, .335, .5].entries()) {
+      add(head, new T.CylinderGeometry(.021, .021, .07, 16), gold, x * .085, y, .07, Math.PI / 2);
+      rod(head, V(x * .13, y, -.02), V(x * .23, y, -.02), .013, gold);
+      add(head, new T.SphereGeometry(.05, 20, 14), gold, x * .26, y, -.02).scale.set(.8, 1, .45);
+    }
+
+    // rosewood bridge, saddle, pins and six strings
+    const by = -.14, bz = D / 2 + .03, br = new T.Shape();
+    br.moveTo(-.33, -.03); br.quadraticCurveTo(-.17, -.045, -.12, -.09); br.lineTo(.12, -.09); br.quadraticCurveTo(.17, -.045, .33, -.03); br.lineTo(.33, .045); br.lineTo(-.33, .045);
+    add(k, slab(br, .03, .008), board, 0, by, bz);
+    add(k, new RoundedBoxGeometry(.3, .016, .04, 2, .006), cream, 0, by + .012, bz + .035);
+    for (let i = 0; i < 6; i++) {
+      const t = i / 5 * 2 - 1;
+      add(k, new T.SphereGeometry(.013, 10, 8), cream, t * .1, by - .045, bz + .026);
+      rod(k, V(t * .105, by + .012, bz + .058), V(t * .072, nut, z + .036), .0045 + (5 - i) * .0006, steel);
+    }
+    k.scale.setScalar(.5); k.position.y = -.5475; k.rotation.z = -.06; g.add(k);
   },
   poser(g) {
     const s = new T.Shape(), a = .82, r = .4;
@@ -117,6 +174,7 @@ const make = {
   },
 };
 
+const FLOOR = -1.09; // the bottom of each object's view
 const wall = document.querySelector('.icons');
 try {
   const canvas = document.createElement('canvas');
@@ -133,6 +191,7 @@ try {
     const scene = new T.Scene(), g = new T.Group(); scene.environment = env; scene.environmentIntensity = .75;
     const sun = new T.DirectionalLight('#fff', 1.7); sun.position.set(-2, 3, 4); scene.add(sun, g);
     make[b.dataset.show](g);
+    const low = new T.Box3().setFromObject(g, true).min.y; for (const c of g.children) c.position.y += FLOOR - low; // everything stands on the desk
     const o = { b, i, g, scene, rx: 0, ry: 0, spin: 0, turn: 0, size: 1, hover: false };
     b.addEventListener('pointerenter', () => { o.hover = true; wake(); });
     b.addEventListener('pointerleave', () => { o.hover = false; wake(); });
@@ -149,19 +208,19 @@ try {
     return o;
   });
 
-  const fit = () => { gl.setSize(wall.clientWidth, wall.clientHeight, false); wake(); };
+  const fit = () => { gl.setSize(canvas.clientWidth, canvas.clientHeight, false); wake(); };
   const draw = t => {
     const k = Math.min((t - last) / 16.7, 3) || 1; last = t;
-    const w = wall.getBoundingClientRect(); let busy = false;
+    const w = canvas.getBoundingClientRect(); let busy = false;
     for (const o of all) {
       const r = o.b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const ty = px === null ? -.32 : Math.max(-.6, Math.min(.6, (px - cx) / 700)), tx = px === null ? .12 : Math.max(-.3, Math.min(.35, (py - cy) / 900));
+      const ty = px === null ? -.32 : Math.max(-.6, Math.min(.6, (px - cx) / 700)), tx = px === null ? .06 : Math.max(-.08, Math.min(.16, (py - cy) / 900));
       o.ry += (ty - o.ry) * .08 * k; o.rx += (tx - o.rx) * .08 * k;
-      o.size += ((o.hover ? 1.1 : 1) - o.size) * .15 * k;
+      o.size += ((o.hover ? 1.06 : 1) - o.size) * .15 * k;
       o.turn += o.spin * k; o.spin *= .94 ** k;
       if (Math.abs(o.spin) < .02) o.turn += (Math.round(o.turn / 6.2832) * 6.2832 - o.turn) * .05 * k; // settle facing forward
       o.g.rotation.set(o.rx, o.ry + o.turn, 0); o.g.scale.setScalar(o.size);
-      o.g.position.y = still ? 0 : Math.sin(t / 1100 + o.i * 1.1) * .045;
+      o.g.position.y = FLOOR * (1 - o.size); // grow up from the desk
       if (Math.abs(ty - o.ry) + Math.abs(tx - o.rx) + Math.abs(o.spin) + Math.abs(o.turn % 6.2832) > .004) busy = true;
       const x = r.left - w.left, y = w.bottom - r.bottom;
       gl.setViewport(x, y, r.width, r.height); gl.setScissor(x, y, r.width, r.height);
@@ -176,9 +235,9 @@ try {
     if (stills[id]) return stills[id];
     const o = all.find(a => a.b.dataset.show === id);
     const size = gl.getSize(new T.Vector2()), px = gl.getPixelRatio();
-    gl.setPixelRatio(1); gl.setSize(440, 400, false); gl.setViewport(0, 0, 440, 400); gl.setScissor(0, 0, 440, 400);
+    gl.setPixelRatio(1); gl.setSize(440, 520, false); gl.setViewport(0, 0, 440, 520); gl.setScissor(0, 0, 440, 520);
     o.g.rotation.set(.12, -.32, 0); o.g.scale.setScalar(1); o.g.position.y = 0;
-    cam.aspect = 1.1; cam.updateProjectionMatrix(); gl.render(o.scene, cam);
+    cam.aspect = 440 / 520; cam.updateProjectionMatrix(); gl.render(o.scene, cam);
     stills[id] = canvas.toDataURL('image/png');
     gl.setPixelRatio(px); gl.setSize(size.x, size.y, false);
     draw(last);

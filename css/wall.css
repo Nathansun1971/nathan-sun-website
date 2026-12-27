@@ -19,12 +19,16 @@ h2.hand { text-align: center }
 svg text[font-family=Anton] { font-family: Anton, Impact, sans-serif }
 /* ---------- one small object per project ---------- */
 .icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 24px; width: 100%; max-width: none; margin-inline: auto; position: relative; text-align: center }
-.icons canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.icons canvas { position: absolute; inset: calc(-1 * var(--rise)) 0 0; width: 100%; height: calc(100% + var(--rise)); pointer-events: none }
+.icons { --rise: 120px; --gap: 24px; gap: 34px var(--gap) } /* the guitar stands taller than the rest, up beside the heading */
 .icons button { aspect-ratio: 1.3; display: grid; place-items: center; cursor: pointer; touch-action: pan-y }
+.icons button[data-show="guitar-tabs"] { aspect-ratio: auto; height: calc(100cqw / 1.3 + var(--rise)); margin-top: calc(-1 * var(--rise)) }
+.icons li { container-type: inline-size }
 .icons svg { width: auto; height: 100% }
 .icons.live button svg { position: absolute; width: 1px; height: 1px; opacity: 0 } /* kept in the page: opened projects reuse its gradients */
-.icons b { margin-top: 6px; font-size: 16px }
-@media (max-width: 900px) { .icons button { aspect-ratio: 1.1 } .icons { max-width: 620px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px } }
+.icons b { margin: 0 calc(var(--gap) / -2); padding-top: 14px; border-top: 4px solid var(--ink); font-size: 16px }
+@media (min-width: 901px) { .icons li:first-of-type b { margin-left: 0; border-radius: 4px 0 0 4px } .icons li:last-of-type b { margin-right: 0 } }
+@media (max-width: 900px) { .icons { --rise: 56px; --gap: 14px; max-width: 620px; grid-template-columns: repeat(2, minmax(0, 1fr)) } .icons button { aspect-ratio: 1.1 } .icons button[data-show="guitar-tabs"] { height: calc(100cqw / 1.1 + var(--rise)) } }
 /* ---------- the gallery wall: framed photos, clips and art, scrolling sideways ---------- */
 .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px }
 .head p { color: var(--soft); font-size: 16px }
@@ -146,17 +150,8 @@ footer { padding: 40px 18px; text-align: center; font-size: 14px; color: var(--s
 /* ---------- experience extras ---------- */
 .jobs h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 5px } .jobs h3 a:hover { text-decoration-color: currentColor }
 .jobs .at a { color: inherit; text-underline-offset: 3px }
-.mark { display: block; width: 138px; height: auto; margin-top: 14px; border-radius: 0 } .mark.gt { width: 58px }
-html[data-theme="dark"] .mark { box-sizing: content-box; padding: 7px 9px; border-radius: 8px; background: #fff }
+.mark { display: block; width: 142px; height: auto; border-radius: 0 } .mark.gt { width: 88px }
 .team { display: block; width: min(420px, 100%); margin: 18px 0 6px; rotate: -1.2deg; cursor: zoom-in } .team img { width: 100%; height: auto }
-/* the riff player that the guitar pick opens */
-.tune { position: fixed; z-index: 9500; right: 20px; bottom: 20px; width: min(340px, 100vw - 32px); box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); box-shadow: 0 24px 50px -18px #0007 }
-.tune[hidden] { display: none }
-.bar2 { display: flex; justify-content: space-between; align-items: center; padding-left: 4px } .bar2 span { color: var(--soft); font-size: 14px } .bar2 b { display: block; color: var(--ink); font-size: 15px; font-weight: 600 }
-.bar2 button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer } .bar2 button:hover { background: var(--hover) } .bar2 svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
-.frame { aspect-ratio: 16 / 10; margin: 8px 0; border-radius: 10px; overflow: hidden; background: #000; color: #fff; display: grid; place-items: center; text-align: center; font-size: 14px } .frame iframe { width: 100%; height: 100%; border: 0; display: block } .frame p { padding: 16px }
-.tune > a { display: block; padding: 6px 4px; color: var(--soft); font-size: 14px; text-underline-offset: 3px }
-
 .poser-play { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); align-items: center; border: 1px solid var(--line); border-radius: 24px; padding: clamp(16px, 2.6vw, 30px); background: linear-gradient(150deg, light-dark(#f4f8ff, #171c26), var(--bg) 60%) }
 .phonebox { width: 100%; max-width: 290px; margin-inline: auto; padding: 8px; border-radius: 44px; background: #0c0d11; box-shadow: 0 26px 44px -24px #15171c99 }
 .screen { position: relative; border-radius: 36px; overflow: hidden; background: radial-gradient(120% 70% at 50% 30%, #3b4358, #14161d 75%); color: #fff }
@@ -253,30 +248,33 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
 
 /* ---------- the table: a camera that takes pictures, a sketchbook and two stickers ---------- */
 .table { position: relative; height: 620px; margin-top: 22px; --print: 216px }
-.thing { z-index: 9000; position: absolute; left: var(--x); top: var(--y); display: grid; justify-items: center; gap: 10px }
-.thing > button:first-child { position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: transform .25s cubic-bezier(.2, .8, .2, 1) }
+.desk { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 22px }
+.desk::after { content: ''; position: absolute; inset: auto 0 52px; height: 4px; border-radius: 4px; background: var(--ink) }
+.top-row, .low-row { display: contents }
+.record { order: 1 } .sketch { order: 2 } .camera { order: 3 } .chalk { order: 4 } .plane { order: 5 } .plec { order: 6 }
+.thing { z-index: 9000; position: relative; display: grid; justify-items: center; gap: 12px }
+.thing > button:first-child { transform-origin: bottom; position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: transform .25s cubic-bezier(.2, .8, .2, 1) }
 .thing > button:first-child:hover { transform: translateY(-4px) rotate(-1.500deg) }
-.tag { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); font: 500 15px/1 Manrope, sans-serif }
+.tag { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); font: 500 15px/1 Manrope, sans-serif }
 .tag u { color: var(--soft); font-weight: 400; text-underline-offset: 4px }
 button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var(--ink) }
-.camera { --x: 50%; --y: 150px; translate: -50% }
-.camera > button img { display: block; width: 340px; height: 230px; object-fit: cover; filter: drop-shadow(0 16px 14px #241e1940) }
+.camera > button img { display: block; width: 290px; height: 178px; margin-bottom: -20px; object-fit: cover }
 .camera.click > button img { animation: kick .22s }
 .burst { position: absolute; right: 2%; top: 4%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(#fff 12%, #ffe9a8 34%, #ffd25a55 52%, transparent 70%); opacity: 0; pointer-events: none }
 .camera.click .burst { animation: burst .4s }
-.sketch { --x: calc(100% - 232px); --y: 290px }
-.sheet { display: block; width: 168px; box-shadow: 1px 1px 0 #e9e4d9, 3px 2px 0 #ddd6c8, 5px 3px 0 #d2cabb, 7px 4px 0 #c6bdac, 0 22px 26px -14px #15171c66; rotate: 4deg }
+.sketch { margin-right: 44px }
+.sheet { display: block; width: 168px; box-shadow: 1px 1px 0 #e9e4d9, 3px 2px 0 #ddd6c8, 5px 3px 0 #d2cabb, 7px 4px 0 #c6bdac, 0 14px 16px -12px #15171c66 }
 .sheet img { display: block; width: 100%; height: auto; border-radius: 0 }
 .pen, .pencil { position: absolute; height: 176px; width: auto; border-radius: 0; filter: drop-shadow(1px 3px 2px #40372c55) }
-.pen { right: -14px; top: 44px; rotate: 16deg } .pencil { right: -36px; top: 56px; rotate: 24deg; height: 160px }
-.chalk { --x: 64%; --y: 420px } .chalk svg { display: block; width: 104px } .plec { --x: 41%; --y: 462px } .plec svg { display: block; width: 74px; rotate: 12deg }
-.thing svg { overflow: visible; filter: drop-shadow(0 6px 6px #15171c33) }
+.pen { right: -34px; bottom: -4px; rotate: 9deg } .pencil { right: -58px; bottom: -4px; rotate: 15deg; height: 160px }
+.chalk svg { display: block; width: 104px } .plec svg { display: block; width: 70px }
+.thing svg { overflow: visible; filter: drop-shadow(0 2px 4px #15171c33) }
 .cut { fill: #fff; stroke: #fff; stroke-width: 9; stroke-linejoin: round }
 .puff i { position: absolute; left: 40%; top: 4%; width: 24px; height: 24px; border-radius: 50%; background: light-dark(#d8d6d1, #fff); opacity: 0; filter: blur(3px); pointer-events: none }
 .go .puff i { animation: puff .8s ease-out } .puff i:nth-child(2) { --dx: -34px; --dy: -30px } .puff i:nth-child(3) { --dx: 34px; --dy: -34px } .puff i:nth-child(4) { --dx: 12px; --dy: -58px }
 .plec.go button { animation: twang .4s }
-.plane { --x: 38%; --y: 0px } .plane svg { display: block; width: 104px } .plane.go button { animation: fly 1.100s ease-in-out }
-.record { --x: 54%; --y: 0px } .record svg { display: block; width: 92px } .disc { transform-box: fill-box; transform-origin: center } .record.go .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
+.plane svg { display: block; width: 104px } .plane.go button { animation: fly 1.100s ease-in-out }
+.record svg { display: block; width: 128px } .disc { transform-box: fill-box; transform-origin: center } .record.go .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
 .print { padding: 9px; border: 0; background: #fff; box-shadow: 0 0 0 1px #15171c14, 0 1px 2px #15171c26, 0 18px 26px -16px #15171c80; cursor: grab }
 .print img { display: block; border-radius: 0; pointer-events: none; user-select: none; -webkit-user-select: none }
 .table .print { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); touch-action: pan-y; transition: opacity .3s }
@@ -288,12 +286,16 @@ button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .me-print { flex: none; width: 190px; rotate: 3deg; cursor: zoom-in } .me-print img { width: 100%; height: auto }
 .bye h2.hand { text-align: left; font-size: 40px }
+@media (max-width: 1100px) { .camera > button img { width: 232px; height: 143px; margin-bottom: -16px } .desk { padding: 0 6px } }
 @media (max-width: 900px) {
-  .table { height: 910px; max-width: 420px; margin-inline: auto; --print: 138px }
-  .camera { --y: 176px } .camera > button img { width: 250px; height: 170px }
-  .sketch { --x: 4px; --y: 560px } .sheet { width: 140px } .pen { height: 140px } .pencil { height: 126px }
-  .plane { --x: calc(100% - 114px); --y: 562px } .plane svg { width: 88px } .record { --x: calc(100% - 104px); --y: 680px } .record svg { width: 76px }
-  .chalk { --x: calc(100% - 116px); --y: 802px } .chalk svg { width: 62px } .plec { --x: 30px; --y: 822px } .plec svg { width: 48px }
+  .sketch { margin-right: 0 }
+  .table { height: 780px; max-width: 420px; margin-inline: auto; --print: 150px }
+  .desk { display: grid; gap: 22px; padding: 0 } .desk::after { content: none }
+  .top-row, .low-row { position: relative; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 8px }
+  .top-row { padding-right: 54px } .top-row .sketch { order: 4 }
+  :is(.top-row, .low-row)::after { content: ''; position: absolute; inset: auto 0 52px; height: 4px; border-radius: 4px; background: var(--ink) }
+  .camera > button img { width: 196px; height: 122px; margin-bottom: -14px } .sheet { width: 98px } .pen { height: 104px; right: -22px } .pencil { height: 96px; right: -40px }
+  .record svg { width: 84px } .plane svg { width: 74px } .chalk svg { width: 66px } .plec svg { width: 44px }
   .bye { align-items: start }
 }
 @media (prefers-reduced-motion: no-preference) { .table .print.new { animation: land .55s cubic-bezier(.2, .8, .2, 1) backwards } }
@@ -305,4 +307,22 @@ button.tag { min-height: 44px; cursor: pointer } button.tag:hover u { color: var
 @keyframes burst { 0% { opacity: 1; scale: .5 } 100% { opacity: 0; scale: 2.200 } }
 @keyframes puff { 0% { opacity: .95; transform: scale(.5) } 100% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, -40px)) scale(2.400) } }
 @keyframes twang { 20% { transform: rotate(-9deg) } 50% { transform: rotate(7deg) } 75% { transform: rotate(-4deg) } }
-@media (max-width: 700px) { .jobs .mark { margin: 10px 0 2px } dialog.collection-dialog .rail { --h: 350px } }
+@media (max-width: 700px) { dialog.collection-dialog .rail { --h: 350px } }
+.jobs { --tint: #e6effd; --dot: #2f6fde } .j-violet { --tint: #ece6fc; --dot: #7a55d8 } .j-green { --tint: #e2f3e7; --dot: #2f9e62 } .j-teal { --tint: #dcefee; --dot: #006a66 } .j-gold { --tint: #f7eed6; --dot: #b3913f }
+.jobs > li > div::before { background: var(--dot); width: 11px; height: 11px; left: -6px; top: 9px }
+.art { display: grid; place-items: center; width: 180px; height: 112px; margin-top: 12px; border-radius: 16px; background: var(--tint) } .art svg { display: block; width: 100%; height: 100% }
+/* the two flat icons stand on the desk line like the 3D ones */
+.icons button:is([data-show="poser"], [data-show="crimeviz"])::after { top: auto; bottom: 4px; transform-origin: bottom }
+.icons button[data-show="poser"]::after { transform: translate(-50%, 0) perspective(600px) rotateY(-10deg) rotateX(3deg); box-shadow: inset 0 0 0 1px #ffffff55, 1px 1px 0 #77797e, 2px 2px 0 #55575c, 3px 3px 0 #393b40, 4px 4px 0 #222429 }
+.icons button[data-show="poser"]:hover::after { transform: translate(-50%, 0) scale(1.05) perspective(600px) rotateY(-6deg) rotateX(2deg) }
+.icons button[data-show="crimeviz"]::after { bottom: 0; aspect-ratio: 1.2; transform: translate(-50%, 0); filter: none }
+.icons button[data-show="crimeviz"]:hover::after { transform: translate(-50%, 0) scale(1.05) }
+#peek .icon { max-height: 230px; object-fit: contain }
+@media (max-width: 370px) { .tag { padding: 0 4px; font-size: 14px } .tag u { display: none } .camera > button img { width: 160px; height: 100px } }
+@media (prefers-reduced-motion: no-preference) {
+  .jobs li:hover .draw { stroke-dasharray: 1; animation: draw 1s ease-out }
+  .jobs li:hover .lock { animation: lock .7s ease-out }
+  .turns { transform-origin: 90px 58px; transition: transform .9s cubic-bezier(.3, .7, .2, 1) } .jobs li:hover .turns { transform: rotate(120deg) }
+}
+@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes lock { from { transform: translate(-60px, -4px); opacity: .2 } }

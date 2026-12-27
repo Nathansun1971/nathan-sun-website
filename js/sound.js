@@ -3,7 +3,7 @@
 (function () {
   let ctx = null;
   const cache = {};
-  window.pluck = function (midi) {
+  window.pluck = function (midi, soft) { // soft: darker tone with a little room around it
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       ctx.resume();
@@ -23,7 +23,14 @@
       const src = ctx.createBufferSource(), vol = ctx.createGain();
       src.buffer = cache[midi];
       vol.gain.value = 0.35;
-      src.connect(vol).connect(ctx.destination);
+      vol.connect(ctx.destination);
+      if (soft) {
+        const tone = ctx.createBiquadFilter(), echo = ctx.createDelay(), wet = ctx.createGain();
+        tone.type = 'lowpass'; tone.frequency.value = 1700; tone.Q.value = .3;
+        echo.delayTime.value = .19; wet.gain.value = .22;
+        src.connect(tone).connect(vol);
+        tone.connect(echo).connect(wet).connect(ctx.destination);
+      } else src.connect(vol);
       src.start();
     } catch (e) { /* no audio available: the page still works */ }
   };
