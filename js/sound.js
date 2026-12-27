@@ -1,9 +1,9 @@
 // Plucked string sound (Karplus-Strong): a burst of noise loops through a short delay,
 // and averaging neighbouring samples each loop makes it fade like a real string.
 (function () {
-  let ctx = null;
+  let ctx = null, ringing = null;
   const cache = {};
-  window.pluck = function (midi, soft) { // soft: darker tone with a little room around it
+  window.pluck = function (midi, soft) { // soft: darker tone, and only one note rings at a time
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       ctx.resume();
@@ -25,11 +25,13 @@
       vol.gain.value = 0.35;
       vol.connect(ctx.destination);
       if (soft) {
-        const tone = ctx.createBiquadFilter(), echo = ctx.createDelay(), wet = ctx.createGain();
+        // one note at a time: fade the last one out as the new one starts
+        const tone = ctx.createBiquadFilter(), now = ctx.currentTime;
         tone.type = 'lowpass'; tone.frequency.value = 1700; tone.Q.value = .3;
-        echo.delayTime.value = .19; wet.gain.value = .22;
         src.connect(tone).connect(vol);
-        tone.connect(echo).connect(wet).connect(ctx.destination);
+        if (ringing) { ringing.vol.gain.setTargetAtTime(0, now, .012); ringing.src.stop(now + .08); }
+        ringing = { src, vol };
+        src.onended = () => { if (ringing?.src === src) ringing = null; };
       } else src.connect(vol);
       src.start();
     } catch (e) { /* no audio available: the page still works */ }
