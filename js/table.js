@@ -66,8 +66,26 @@
   document.getElementById('chalk').onclick = e => again(e.currentTarget.parentNode, 'go');
   document.getElementById('plane').onclick = e => { again(e.currentTarget.parentNode, 'go'); setTimeout(() => drop(true), 500); };
   document.getElementById('record').onclick = e => again(e.currentTarget.parentNode, 'go');
-  const notes = [40, 45, 50, 55, 59, 64]; let n = 0; // the open strings, low to high
-  document.getElementById('plec').onclick = e => { again(e.currentTarget.parentNode, 'go'); window.pluck(notes[n++ % notes.length]); };
+  // the pick plays the opening riff, up to 0:18, in YouTube's own player
+  const tune = document.getElementById('tune-player'), frame = tune.querySelector('.frame');
+  const stop = () => { frame.replaceChildren(); tune.hidden = true; };
+  document.getElementById('plec').onclick = e => {
+    again(e.currentTarget.parentNode, 'go');
+    const f = document.createElement('iframe');
+    f.title = 'Champagne Coast guitar riff';
+    f.allow = 'autoplay; encrypted-media';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer
+    f.src = 'https://www.youtube-nocookie.com/embed/VRkBtrhSoUk?autoplay=1&start=0&end=18&playsinline=1&rel=0';
+    tune.hidden = false;
+    frame.replaceChildren(f);
+  };
+  tune.querySelector('button').onclick = () => { stop(); document.getElementById('plec').focus(); };
+  document.addEventListener('securitypolicyviolation', e => {
+    if (!/^(frame|child|default)-src/.test(e.effectiveDirective) || tune.hidden) return;
+    const p = document.createElement('p');
+    p.textContent = 'The video can’t load in this preview. It plays here once the site is online.';
+    frame.replaceChildren(p);
+  });
 
   small.addEventListener('change', () => prints.forEach(p => place(p, +p.dataset.spot)));
   for (let i = 0; i < 3; i++) drop(false);

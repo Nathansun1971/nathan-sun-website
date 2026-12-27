@@ -13,6 +13,10 @@
         for (let i = 0; i < d.length; i++) {
           d[i] = i < period ? Math.random() * 2 - 1 : 0.4985 * (d[i - period] + (i > period ? d[i - period - 1] : 0));
         }
+        for (let k = 0; k < 6; k++) for (let i = 0; i < period; i++) d[i] = (d[i] + d[(i + 1) % period]) / 2; // softer pick attack
+        let peak = 0;
+        for (let i = 0; i < period; i++) peak = Math.max(peak, Math.abs(d[i]));
+        for (let i = 0; i < d.length; i++) d[i] = i < period ? d[i] / peak : 0.4985 * (d[i - period] + (i > period ? d[i - period - 1] : 0));
         for (let i = 0, n = rate * 0.2; i < n; i++) d[d.length - 1 - i] *= i / n; // no click at the end
         cache[midi] = buf;
       }
