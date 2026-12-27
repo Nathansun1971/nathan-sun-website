@@ -268,7 +268,7 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
 .puff i { position: absolute; left: 40%; top: 4%; width: 24px; height: 24px; border-radius: 50%; background: light-dark(#d8d6d1, #fff); opacity: 0; filter: blur(3px); pointer-events: none }
 .go .puff i { animation: puff .8s ease-out } .puff i:nth-child(2) { --dx: -34px; --dy: -30px } .puff i:nth-child(3) { --dx: 34px; --dy: -34px } .puff i:nth-child(4) { --dx: 12px; --dy: -58px }
 .plec.go button { animation: twang .4s }
-.plane svg { display: block; width: 104px } .plane.go button { animation: fly 1.100s ease-in-out }
+.plane svg { display: block; width: 104px }
 .record svg { display: block; width: 128px } .disc { transform-box: fill-box; transform-origin: center } .record:is(.go, :hover) .disc { animation: spin 2.400s cubic-bezier(.2, .6, .3, 1) }
 .print { padding: 9px; border: 0; background: #fff; box-shadow: 0 0 0 1px #15171c14, 0 1px 2px #15171c26, 0 18px 26px -16px #15171c80; cursor: grab }
 .print img { display: block; border-radius: 0; pointer-events: none; user-select: none; -webkit-user-select: none }
@@ -294,8 +294,7 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
   .bye { align-items: start }
 }
 @media (prefers-reduced-motion: no-preference) { .table .print.new { animation: land .55s cubic-bezier(.2, .8, .2, 1) backwards } }
-@media (prefers-reduced-motion: reduce) { .camera.click *, .go .puff i, .plec.go button, .plane.go button, .record:is(.go, :hover) .disc { animation: none !important } }
-@keyframes fly { 45% { transform: translate(260px, -46px) rotate(8deg) } 55% { transform: translate(280px, -20px) rotate(170deg) } 95% { transform: translate(0, 10px) rotate(184deg) } 100% { transform: none } }
+@media (prefers-reduced-motion: reduce) { .camera.click *, .go .puff i, .plec.go button, .record:is(.go, :hover) .disc { animation: none !important } }
 @keyframes spin { to { transform: rotate(1080deg) } }
 @keyframes land { from { transform: translate(var(--fx), var(--fy)) scale(.3) rotate(14deg); opacity: .2 } }
 @keyframes kick { 40% { transform: translateY(5px) scale(.985) } }
@@ -337,3 +336,10 @@ dialog.collection-dialog .rail { --h: min(56dvh, 480px) }
   .albums li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 34px; align-items: center } .albums .sleeve { margin: 0 } .albums .where { text-align: left } .sleeve em { font-size: 15px } .sleeve a { padding: 8px }
 }
 @media (prefers-reduced-motion: reduce) { .lp { transition: none } }
+/* the plane's flight through the photos */
+.plane.away svg { visibility: hidden }
+.flyer { position: absolute; z-index: 9003; left: 0; top: 0; pointer-events: none; will-change: transform } .flyer svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 10px 8px #15171c40) }
+.trail { position: absolute; z-index: 9002; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #6d8db8; pointer-events: none; animation: trail 1.5s forwards }
+.table .print.pop { animation: pop-print .5s cubic-bezier(.2, .9, .3, 1.3) backwards }
+@keyframes pop-print { from { transform: scale(.1) rotate(-18deg); opacity: 0 } 60% { transform: scale(1.1) rotate(3deg); opacity: 1 } }
+@keyframes trail { 60% { opacity: .8 } to { opacity: 0; scale: .3 } }
