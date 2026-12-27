@@ -43,7 +43,7 @@ footer{color:var(--soft);font-size:15px;padding-top:0}footer a{color:inherit}
 @media(max-width:760px){.mapbox{grid-template-columns:minmax(0,1fr);gap:16px}svg{height:270px}}
 </style></head><body>
 <header><div class="wrap">
-<h1>The records say crime peaks at noon. It’s not necessarily the true peak.</h1>
+<h1>The records say crime peaks at noon. It probably doesn’t.</h1>
 <p class="lead">I compared 298,669 crime reports from Los Angeles and Austin in 2020. Noon jumps out in both cities, and it’s a possible timestamp issue: many reports are stamped exactly 12:00, which may be a default when the time is unknown.</p>
 <div class="ctl"><div class="seg" role="group" aria-label="City"><button id="cLA">Los Angeles</button><button id="cAU">Austin</button></div>
 <div class="seg" role="group" aria-label="Times"><button id="vRaw">As recorded</button><button id="vFix">Adjusted</button></div></div>
@@ -88,7 +88,7 @@ const drawHours=()=>{const W=hs.clientWidth,H=hs.clientHeight;if(!W)return;
  [0,6,12,18].map(h=>`<text x="${4+(h+.5)*bw}" y="${H-6}" text-anchor="${h?'middle':'start'}">${hh(h)}</text>`).join('')+
  `<text class="on" x="${4+(peak+.5)*bw}" y="${y(a[peak])-10}" text-anchor="middle">${hh(peak)}: ${n(a[peak])}</text>`;
  const k=hot;
- $('hoursRead').textContent=k!==null?`${city}, ${hh(k)}: ${n(a[k])} reports`:view==='raw'?`${n(d.noon)} ${city} reports are stamped exactly 12:00. Tap Adjusted to explore a heuristic that reduces the pile-up.`:`With noon and midnight brought in line with the hours around them, this is an estimate, not a recovery of the true times.`;
+ $('hoursRead').textContent=k!==null?`${city}, ${hh(k)}: ${n(a[k])} reports`:view==='raw'?`${n(d.noon)} ${city} reports are stamped exactly 12:00. Tap Adjusted to explore a heuristic that reduces the pile-up.`:`With noon and midnight brought in line with the hours around them, ${city} peaks at ${hh(peak)}. That’s an estimate, since the true times aren’t in the data.`;
  $('hoursTable').innerHTML=table(['Hour','Recorded','Adjusted'],d.raw.map((v,h)=>[hh(h),n(v),n(d.fixed[h])]));
  for(const[i,on]of[['cLA',city!=='Austin'],['cAU',city==='Austin'],['vRaw',view==='raw'],['vFix',view!=='raw']])$(i).setAttribute('aria-pressed',on)};
 $('cLA').onclick=()=>{city='Los Angeles';drawHours()};$('cAU').onclick=()=>{city='Austin';drawHours()};

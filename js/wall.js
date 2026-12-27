@@ -27,9 +27,10 @@
     if (clip) { bigClip.poster = media.poster; bigClip.src = media.src; bigClip.play().catch(() => {}); }
     else { bigImg.src = full || media.src; bigImg.alt = media.alt; }
     credit.replaceChildren();
-    if (no) { const n = document.createElement('b'); n.textContent = title ? `${no}. ${title}` : `No. ${no}`; credit.append(n, ', ' + info); }
+    if (no) { const n = document.createElement('b'); n.textContent = title ? `${no}. ${title}` : `No. ${no}`; credit.append(n, info ? ', ' + info : ''); } else if (title) credit.textContent = title;
     big.showModal();
   };
+  window.enlargePicture = enlarge;
   document.querySelectorAll('[data-big], .gallery button, .rail button').forEach(b => b.addEventListener('click', () => enlarge(b)));
   big.onclick = () => big.close();
   big.addEventListener('close', () => { bigClip.pause(); bigClip.removeAttribute('src'); bigClip.load(); });
