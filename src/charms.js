@@ -130,6 +130,7 @@ const make = {
     path(g, [[-.16, .76, 0], [-.1, .95, 0], [.1, .95, 0], [.16, .76, 0]], .035, ink);
   },
   adia(g) {
+    const all = g; g = new T.Group(); g.scale.setScalar(.8); all.add(g);
     const crack = [[.05, .72], [-.12, .42], [.13, .18], [-.1, -.12], [.12, -.4], [-.04, -.72]];
     const half = side => {
       const h = new T.Group(), s = new T.Shape(), e = side * .92, r = .16;
@@ -174,7 +175,6 @@ const make = {
   },
 };
 
-const FLOOR = -1.09; // the bottom of each object's view
 const wall = document.querySelector('.icons');
 try {
   const canvas = document.createElement('canvas');
@@ -191,8 +191,8 @@ try {
     const scene = new T.Scene(), g = new T.Group(); scene.environment = env; scene.environmentIntensity = .75;
     const sun = new T.DirectionalLight('#fff', 1.7); sun.position.set(-2, 3, 4); scene.add(sun, g);
     make[b.dataset.show](g);
-    const low = new T.Box3().setFromObject(g, true).min.y; for (const c of g.children) c.position.y += FLOOR - low; // everything stands on the desk
-    const o = { b, i, g, scene, rx: 0, ry: 0, spin: 0, turn: 0, size: 1, hover: false };
+    const mid = new T.Box3().setFromObject(g, true).getCenter(new T.Vector3()).y; for (const c of g.children) c.position.y -= mid; // centered in its spot
+    const o = { b, i, g, scene, rx: .06, ry: -.32, spin: 0, turn: 0, size: 1, hover: false };
     b.addEventListener('pointerenter', () => { o.hover = true; wake(); });
     b.addEventListener('pointerleave', () => { o.hover = false; wake(); });
     // drag sideways to spin it; a drag is not a click
@@ -220,7 +220,6 @@ try {
       o.turn += o.spin * k; o.spin *= .94 ** k;
       if (Math.abs(o.spin) < .02) o.turn += (Math.round(o.turn / 6.2832) * 6.2832 - o.turn) * .05 * k; // settle facing forward
       o.g.rotation.set(o.rx, o.ry + o.turn, 0); o.g.scale.setScalar(o.size);
-      o.g.position.y = FLOOR * (1 - o.size); // grow up from the desk
       if (Math.abs(ty - o.ry) + Math.abs(tx - o.rx) + Math.abs(o.spin) + Math.abs(o.turn % 6.2832) > .004) busy = true;
       const x = r.left - w.left, y = w.bottom - r.bottom;
       gl.setViewport(x, y, r.width, r.height); gl.setScissor(x, y, r.width, r.height);
@@ -248,6 +247,7 @@ try {
   const loop = t => {
     if (!seen || document.hidden || document.querySelector('dialog[open]')) { going = false; return; }
     const busy = draw(t);
+    wall.classList.add('live'); // the stills step aside once the real objects are drawn
     if (still && !busy) { going = false; return; }
     requestAnimationFrame(loop);
   };
@@ -260,5 +260,4 @@ try {
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', wake));
   canvas.setAttribute('aria-hidden', 'true');
   wall.prepend(canvas);
-  wall.classList.add('live');
-} catch (e) { /* no WebGL: the small posters stay in place of the objects */ }
+} catch (e) { /* no WebGL: the stills stay in place of the objects */ }
